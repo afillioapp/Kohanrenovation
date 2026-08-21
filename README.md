@@ -100,10 +100,21 @@ Five people: Adin as owner (large card, with phone and email), then Ali Hakim,
 Yahya, Mostafa and Kim as compact cards in the row underneath. Only Adin shows
 contact details.
 
+Portraits are **circular and cropped tight to the face** — 132px for Adin,
+104px for the specialists. The source photos are wide shots, so each crop was
+positioned by hand on the face rather than centred.
+
 To add someone, copy an `<article class="person person--sm">` block in
-`.team__row`, drop a square photo into `assets/img/`, and edit the role, name
-and one-line description. The row is four across on desktop and reflows to two,
-then one; a fifth card simply wraps.
+`.team__row`, drop a photo into `assets/img/`, and edit the role, name and
+one-line description. The row is four across on desktop and reflows to two, then
+one; a fifth card simply wraps. Crop new photos square and centred on the face —
+CSS makes them round, it does not reframe them.
+
+**Three portraits are lower resolution than ideal.** Adin (257px), Yahya (243px)
+and Kim (211px) come from photos where the face is small, so cropping in tight
+leaves little pixel data — fine at normal size, slightly soft on a high-DPI
+screen. **Yahya is looking down in his only photo, so his face isn't really
+visible.** A few seconds each on a phone camera would fix all four.
 
 I used only the names as given — "Ali Hakim" in full, the others by first name —
 and wrote the descriptions without pronouns, since I don't know anyone's.
