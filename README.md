@@ -35,6 +35,7 @@ the job site — worth keeping off a public page).
 | `about.jpg` | About section | crew member on an exterior job |
 | `team-crew.jpg` | Team section, wide card | two of the team at a supplier |
 | `adin.jpg` | Owner card | `Owner of Kohan renovation.jpeg` |
+| `team-ali.jpg`, `team-yahya.jpg`, `team-mostafa.jpg`, `team-kim.jpg` | The four specialist cards | `Team/` |
 | `og.jpg` | Link-preview image | the open-plan main floor shot |
 
 **The originals are deliberately not published.** `assets/Works/`,
@@ -75,6 +76,7 @@ Change `data-title` / `data-meta` **and** the matching `work-card__title` /
 | `tiling` | Tiling |
 | `finishes` | Painting & Drywall |
 | `lighting` | Pot Lights |
+| `hvac` | HVAC |
 
 Copy a block to add a project, delete one to remove it — the filters and the
 lightbox adjust on their own. If you empty a category, delete its filter button
@@ -85,11 +87,26 @@ too.
 the small line describes what's visible instead. If you want the town back, put
 it in `data-meta` and the `work-card__loc` span.
 
-There are more good photos in `Works/` than the nine on the site — including a
-second kitchen and several finished rooms. Easy to add more tiles.
+There are still more usable photos in `Works/` than the twelve on the site —
+several finished rooms and the exterior/backyard shots. Easy to add more tiles.
 
-Adding team members works the same way: copy an `<article class="person">` block
-in the Team section.
+`Works/Yahya.jpeg` is byte-identical to `Team/Yahya Carpenter.jpeg`, so it is
+used only as Yahya's team photo — the same image in both the gallery and the
+team would read as a mistake.
+
+### The team
+
+Five people: Adin as owner (large card, with phone and email), then Ali Hakim,
+Yahya, Mostafa and Kim as compact cards in the row underneath. Only Adin shows
+contact details.
+
+To add someone, copy an `<article class="person person--sm">` block in
+`.team__row`, drop a square photo into `assets/img/`, and edit the role, name
+and one-line description. The row is four across on desktop and reflows to two,
+then one; a fifth card simply wraps.
+
+I used only the names as given — "Ali Hakim" in full, the others by first name —
+and wrote the descriptions without pronouns, since I don't know anyone's.
 
 ---
 
@@ -138,9 +155,19 @@ Search `index.html` for `✎` — every spot needing a decision is marked. In sh
 - **The hero photo** is the `Hero.jpg` you picked (the hallway mid-job). It
   works, but the bright open-plan shot now used for `og.jpg` is the stronger
   seller if you want to swap them.
-- **A kitchen appears in the gallery** ("Kitchen & Laundry Renovation") although
-  kitchens aren't on your service list. It's filed under Renovations. Remove it
-  if you'd rather not invite kitchen enquiries.
+- **A kitchen appears in the gallery** (two tiles, filed under Renovations)
+  although kitchens aren't on your service list. Remove them if you'd rather not
+  invite kitchen enquiries.
+- **I added two services you did not list: HVAC Installation & Service, and
+  CCTV & Security Cameras.** Your ten-item list had neither, but you have a
+  dedicated HVAC technician (Mostafa), a dedicated camera installer (Kim), and
+  an `HVAC Installation` work photo — so leaving them off the Services list
+  while naming those trades on the Team would contradict itself. They now also
+  appear in the footer, the quote dropdown and the structured data. If they
+  aren't services you want to sell, say so and they come straight back out.
+- **Yahya is a carpenter** but carpentry isn't a separate service line — it sits
+  inside Renovation & Remodeling and General Home Improvements. Say the word if
+  it deserves its own entry.
 - **Pot light installation.** Electrical work in Ontario generally has to be
   done by an ESA-licensed contractor and inspected. Make sure how the site
   describes this matches how you actually do it — subcontracted to a licensed

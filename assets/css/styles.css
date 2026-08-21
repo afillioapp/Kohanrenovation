@@ -959,6 +959,19 @@ ul { margin: 0; padding: 0; list-style: none; }
 .mark__title { font-family: var(--font-body); font-weight: 600; font-size: .98rem; margin-bottom: .15rem; }
 .mark__text { font-size: .89rem; color: var(--muted); line-height: 1.5; }
 
+/* Trade specialists: a second row of compact cards under the owner + crew */
+.team__row {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+@media (min-width: 540px) { .team__row { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 940px) { .team__row { grid-template-columns: repeat(4, 1fr); } }
+
+.person--sm .person__body { padding: 1.15rem 1.25rem 1.4rem; gap: .2rem; }
+.person--sm .person__name { font-size: 1.18rem; }
+.person--sm .person__text { font-size: .87rem; margin-top: .45rem; }
+
 /* Owner + crew */
 .team__grid {
   display: grid;
