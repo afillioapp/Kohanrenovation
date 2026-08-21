@@ -1,3 +1,13 @@
 .DS_Store
 *.log
 Thumbs.db
+
+# Original photo/video drops. Kept on disk as the source library, but not
+# published: everything in this repo is served publicly once GitHub Pages is on,
+# and these are large, unoptimised, and include footage not meant for the site.
+# The versions actually used by the site live in assets/img/.
+assets/Works/
+assets/About us/
+assets/Hero.jpg
+assets/Owner of Kohan renovation.jpeg
+705087188_18104436394874109_5553526821045287932_n.jpg

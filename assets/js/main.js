@@ -202,6 +202,28 @@
   });
 
   /* ==================================================================
+     6b. Before / after sliders
+     The range input does the work, so keyboard and touch come for free;
+     we just mirror its value onto the --pos custom property.
+     ================================================================== */
+  $$(".ba__frame").forEach(function (frame) {
+    var range = $(".ba__range", frame);
+    if (!range) return;
+
+    function apply() { frame.style.setProperty("--pos", range.value + "%"); }
+    range.addEventListener("input", apply);
+    apply();
+
+    // Clicking anywhere on the photo jumps the divider there
+    frame.addEventListener("pointerdown", function (e) {
+      if (e.target === range) return;
+      var r = frame.getBoundingClientRect();
+      range.value = String(Math.min(100, Math.max(0, ((e.clientX - r.left) / r.width) * 100)));
+      apply();
+    });
+  });
+
+  /* ==================================================================
      7. Quote form
      ================================================================== */
   var form = $("#quote-form");

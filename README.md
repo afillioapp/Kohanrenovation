@@ -20,60 +20,76 @@ python3 -m http.server 8000
 
 ---
 
-## 1. Swap in real photos  ← do this first
+## 1. The photos
 
-Every image in `assets/img/` is a **branded placeholder**. Each one tells you on
-screen what it's for and what size to use. Replace the file, keep the filename,
-and the site picks it up — no code changes.
+The site now runs on your real photos. They came out of `assets/Works/`,
+`assets/About us/` and the owner headshot, then were rotated upright, cropped,
+compressed and **stripped of EXIF** (phone photos can carry GPS coordinates of
+the job site — worth keeping off a public page).
 
-| File | Shows up | Suggested size | Shoot this |
-|---|---|---|---|
-| `hero.jpg` | Top of page, behind the headline | 1800×1300 | Best finished project, wide. Leave room on the left — text sits there |
-| `work-01.jpg` … `work-09.jpg` | The **Our Work** gallery | 1400×1050 (4:3) | One per project, best "after" shot |
-| `about.jpg` | About section | 1200×1500 (portrait) | Crew on site, or a signature room |
-| `team-crew.jpg` | Team section, wide card | 1800×1150 | The whole crew together |
-| `adin.jpg` | Team section, owner card | 900×900 (square) | Adin's headshot |
-| `og.jpg` | Preview when the link is shared | 1200×630 | Best photo + nothing important near the edges |
-| `logo.jpg` | Header + footer | square | Higher-res logo if you have one — the current file is only 150×150 |
+| File in `assets/img/` | Where it appears | Source |
+|---|---|---|
+| `hero.jpg` | Behind the headline | your `Hero.jpg` |
+| `basement-before.jpg` / `basement-after.jpg` | The drag-to-compare slider | `basement before` / `Basement after` |
+| `work-01…09.jpg` | The nine gallery tiles | picked from `Works/` |
+| `about.jpg` | About section | crew member on an exterior job |
+| `team-crew.jpg` | Team section, wide card | two of the team at a supplier |
+| `adin.jpg` | Owner card | `Owner of Kohan renovation.jpeg` |
+| `og.jpg` | Link-preview image | the open-plan main floor shot |
 
-**Phone photos are fine.** Shoot landscape, turn on every light, and open the
-blinds. Before/after pairs sell better than anything else on a renovation site.
+**The originals are deliberately not published.** `assets/Works/`,
+`assets/About us/` and the raw hero/owner files stay on your disk but are listed
+in `.gitignore`, because everything committed here becomes publicly downloadable
+the moment GitHub Pages is switched on — and that folder holds 48 MB of raw
+photos plus seven videos. Keep your own backup of it; it is no longer copied to
+GitHub.
 
-### Editing a project's caption
+### Swapping a photo
 
-Each gallery tile is one `<button class="work-card">` block in `index.html`.
-Change the title, the town and the category in the places shown:
+Replace the file in `assets/img/` keeping the same name, and the site picks it
+up. If the new photo is a different shape, update the `width` and `height` on
+that `<img>` in `index.html` to the real pixel size — they are there to stop the
+page jumping around while images load.
+
+### The gallery
+
+Nine tiles, each one a `<button class="work-card">` block in `index.html`:
 
 ```html
 <button class="work-card reveal" type="button"
-        data-category="bathroom"                   <!-- which filter it belongs to -->
-        data-title="Bathroom Renovation"           <!-- shown in the lightbox -->
-        data-meta="Newmarket, ON">
-  <img src="assets/img/work-02.jpg" alt="Bathroom renovation in Newmarket" ...>
-  ...
-      <span class="work-card__tag">Bathroom</span>
-      <span class="work-card__title">Bathroom Renovation</span>   <!-- shown on the tile -->
-      <span class="work-card__loc">Newmarket, ON</span>
+        data-category="bathroom"                    <!-- which filter it belongs to -->
+        data-title="Shower Waterproofing"           <!-- title, shown on the tile and in the lightbox -->
+        data-meta="Membrane and drain set before tile">   <!-- the small line under it -->
 ```
 
-`data-category` must be one of these five, matching the filter buttons above the
-grid:
+Change `data-title` / `data-meta` **and** the matching `work-card__title` /
+`work-card__loc` spans just below them — they appear in both places.
 
-| Category | Filter button | Covers |
-|---|---|---|
-| `renovation` | Renovations | Renovation & remodeling, general home improvements |
-| `bathroom` | Bathrooms | Bathroom renos, showers, powder rooms |
-| `basement` | Basements | Basement renovation |
-| `tiling` | Tiling | Floor, wall, backsplash and shower tile |
-| `finishes` | Painting & Drywall | Painting, drywall install and repair |
-| `lighting` | Pot Lights | Pot light installation |
+`data-category` must be one of these, matching the filter buttons above the grid:
 
-Copy a whole block to add a project, delete one to remove it — the filters and
-the lightbox adjust on their own. If you drop a category entirely, delete its
-filter button too (an empty filter just shows nothing).
+| Category | Filter button |
+|---|---|
+| `renovation` | Renovations |
+| `bathroom` | Bathrooms |
+| `basement` | Basements |
+| `tiling` | Tiling |
+| `finishes` | Painting & Drywall |
+| `lighting` | Pot Lights |
 
-Adding more team members works the same way: copy an `<article class="person">`
-block in the Team section.
+Copy a block to add a project, delete one to remove it — the filters and the
+lightbox adjust on their own. If you empty a category, delete its filter button
+too.
+
+**I did not put towns on the projects.** The old placeholders said things like
+"Newmarket, ON"; since these are now real jobs and I don't know where they were,
+the small line describes what's visible instead. If you want the town back, put
+it in `data-meta` and the `work-card__loc` span.
+
+There are more good photos in `Works/` than the nine on the site — including a
+second kitchen and several finished rooms. Easy to add more tiles.
+
+Adding team members works the same way: copy an `<article class="person">` block
+in the Team section.
 
 ---
 
@@ -117,8 +133,14 @@ Search `index.html` for `✎` — every spot needing a decision is marked. In sh
   in the JSON-LD to take it out.
 - **Service area** — Aurora, Newmarket, Richmond Hill, King City, Vaughan,
   Markham. Edit in the Contact section and the JSON-LD.
-- **Project titles and towns** in the gallery are examples built around your
-  real service list. Replace with actual jobs.
+- **Gallery titles and descriptions** are my reading of what each photo shows.
+  Correct anything I got wrong — I was guessing from the images.
+- **The hero photo** is the `Hero.jpg` you picked (the hallway mid-job). It
+  works, but the bright open-plan shot now used for `og.jpg` is the stronger
+  seller if you want to swap them.
+- **A kitchen appears in the gallery** ("Kitchen & Laundry Renovation") although
+  kitchens aren't on your service list. It's filed under Renovations. Remove it
+  if you'd rather not invite kitchen enquiries.
 - **Pot light installation.** Electrical work in Ontario generally has to be
   done by an ESA-licensed contractor and inspected. Make sure how the site
   describes this matches how you actually do it — subcontracted to a licensed

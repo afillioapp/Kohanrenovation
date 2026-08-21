@@ -140,8 +140,7 @@
      ================================================================== -->
 <section class="hero">
   <div class="hero__media">
-    <!-- ✎ REPLACE: assets/img/hero.jpg — your best finished project, wide shot -->
-    <img src="assets/img/hero.jpg" alt="A finished renovation by Kohan R&amp;R" fetchpriority="high" width="1800" height="1300">
+    <img src="assets/img/hero.jpg" alt="A Kohan R&amp;R crew member at work inside a home mid-renovation" fetchpriority="high" width="1600" height="1150">
   </div>
 
   <div class="container hero__inner">
@@ -189,7 +188,7 @@
         <p class="eyebrow">Our Work</p>
         <h2 class="section-title">Projects we've finished</h2>
         <p class="section-intro">
-          Real homes across Aurora and York Region. Tap any photo to see it larger.
+          Real jobs, photographed as we went. Tap any photo to see it full size.
         </p>
       </div>
 
@@ -204,20 +203,40 @@
       </div>
     </div>
 
-    <!-- ✎ REPLACE: swap assets/img/work-01…09.jpg with real photos and edit the
-         title / location on each card. Add or remove cards freely — the filter
-         and lightbox pick up whatever is here. -->
+    <!-- ✎ Nine real projects. To edit one: change data-title / data-meta AND the
+         matching work-card__title / work-card__loc spans. data-category must
+         match a filter button above. See README.md. -->
+    <div class="ba reveal">
+      <div class="ba__frame">
+        <img class="ba__img ba__img--after" src="assets/img/basement-after.jpg"
+             alt="The same basement after framing, drywall, paint and lighting"
+             loading="lazy" width="1176" height="882">
+        <img class="ba__img ba__img--before" src="assets/img/basement-before.jpg"
+             alt="An unfinished basement with exposed joists and bare concrete floor"
+             loading="lazy" width="1187" height="890">
+        <span class="ba__tag ba__tag--before">Before</span>
+        <span class="ba__tag ba__tag--after">After</span>
+        <input class="ba__range" type="range" min="0" max="100" value="50" step="0.1"
+               aria-label="Drag to compare the basement before and after">
+        <span class="ba__handle" aria-hidden="true"></span>
+      </div>
+      <p class="ba__cap">
+        <strong>Basement renovation.</strong> Drag the handle to compare — bare joists
+        and concrete through to framed, insulated, drywalled and painted.
+      </p>
+    </div>
+
     <div class="work__grid">
 
       <button class="work-card reveal" type="button" data-category="renovation"
-              data-title="Full Home Renovation" data-meta="Aurora, ON">
-        <img src="assets/img/work-01.jpg" alt="Full home renovation in Aurora" loading="lazy" width="1400" height="1050">
+              data-title="Kitchen &amp; Laundry Renovation" data-meta="Quartz counters, integrated laundry">
+        <img src="assets/img/work-01.jpg" alt="Renovated kitchen and laundry with white cabinets and quartz counters" loading="lazy" width="1400" height="1050">
         <span class="work-card__veil"></span>
         <span class="work-card__body">
           <span>
             <span class="work-card__tag">Renovation</span>
-            <span class="work-card__title">Full Home Renovation</span>
-            <span class="work-card__loc">Aurora, ON</span>
+            <span class="work-card__title">Kitchen &amp; Laundry Renovation</span>
+            <span class="work-card__loc">Quartz counters, integrated laundry</span>
           </span>
           <span class="work-card__zoom" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>
@@ -225,15 +244,15 @@
         </span>
       </button>
 
-      <button class="work-card reveal" type="button" data-delay="60" data-category="bathroom"
-              data-title="Bathroom Renovation" data-meta="Newmarket, ON">
-        <img src="assets/img/work-02.jpg" alt="Bathroom renovation in Newmarket" loading="lazy" width="1400" height="1050">
+      <button class="work-card reveal" type="button" data-delay="60" data-category="renovation"
+              data-title="Open-Plan Main Floor" data-meta="Wall opened up, pot lights throughout">
+        <img src="assets/img/work-02.jpg" alt="Open-plan main floor with the kitchen visible through a widened opening" loading="lazy" width="1400" height="1050">
         <span class="work-card__veil"></span>
         <span class="work-card__body">
           <span>
-            <span class="work-card__tag">Bathroom</span>
-            <span class="work-card__title">Bathroom Renovation</span>
-            <span class="work-card__loc">Newmarket, ON</span>
+            <span class="work-card__tag">Renovation</span>
+            <span class="work-card__title">Open-Plan Main Floor</span>
+            <span class="work-card__loc">Wall opened up, pot lights throughout</span>
           </span>
           <span class="work-card__zoom" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>
@@ -242,62 +261,14 @@
       </button>
 
       <button class="work-card reveal" type="button" data-delay="120" data-category="basement"
-              data-title="Basement Renovation" data-meta="Richmond Hill, ON">
-        <img src="assets/img/work-03.jpg" alt="Finished basement in Richmond Hill" loading="lazy" width="1400" height="1050">
+              data-title="Finished Lower Level" data-meta="New flooring and lighting">
+        <img src="assets/img/work-03.jpg" alt="Finished lower level with new hardwood flooring" loading="lazy" width="1050" height="1400">
         <span class="work-card__veil"></span>
         <span class="work-card__body">
           <span>
             <span class="work-card__tag">Basement</span>
-            <span class="work-card__title">Basement Renovation</span>
-            <span class="work-card__loc">Richmond Hill, ON</span>
-          </span>
-          <span class="work-card__zoom" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>
-          </span>
-        </span>
-      </button>
-
-      <button class="work-card reveal" type="button" data-category="bathroom"
-              data-title="Walk-In Shower Installation" data-meta="Vaughan, ON">
-        <img src="assets/img/work-04.jpg" alt="Walk-in shower installation in Vaughan" loading="lazy" width="1400" height="1050">
-        <span class="work-card__veil"></span>
-        <span class="work-card__body">
-          <span>
-            <span class="work-card__tag">Shower</span>
-            <span class="work-card__title">Walk-In Shower Installation</span>
-            <span class="work-card__loc">Vaughan, ON</span>
-          </span>
-          <span class="work-card__zoom" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>
-          </span>
-        </span>
-      </button>
-
-      <button class="work-card reveal" type="button" data-delay="60" data-category="bathroom"
-              data-title="Powder Room Addition" data-meta="Markham, ON">
-        <img src="assets/img/work-05.jpg" alt="Powder room addition in Markham" loading="lazy" width="1400" height="1050">
-        <span class="work-card__veil"></span>
-        <span class="work-card__body">
-          <span>
-            <span class="work-card__tag">Powder Room</span>
-            <span class="work-card__title">Powder Room Addition</span>
-            <span class="work-card__loc">Markham, ON</span>
-          </span>
-          <span class="work-card__zoom" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>
-          </span>
-        </span>
-      </button>
-
-      <button class="work-card reveal" type="button" data-delay="120" data-category="lighting"
-              data-title="Pot Light Installation" data-meta="Aurora, ON">
-        <img src="assets/img/work-06.jpg" alt="Pot light installation in Aurora" loading="lazy" width="1400" height="1050">
-        <span class="work-card__veil"></span>
-        <span class="work-card__body">
-          <span>
-            <span class="work-card__tag">Pot Lights</span>
-            <span class="work-card__title">Pot Light Installation</span>
-            <span class="work-card__loc">Aurora, ON</span>
+            <span class="work-card__title">Finished Lower Level</span>
+            <span class="work-card__loc">New flooring and lighting</span>
           </span>
           <span class="work-card__zoom" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>
@@ -306,14 +277,62 @@
       </button>
 
       <button class="work-card reveal" type="button" data-category="tiling"
-              data-title="Floor &amp; Wall Tiling" data-meta="King City, ON">
-        <img src="assets/img/work-07.jpg" alt="Floor and wall tiling in King City" loading="lazy" width="1400" height="1050">
+              data-title="Shower Tiling" data-meta="Large-format porcelain, mortar-bed pan">
+        <img src="assets/img/work-04.jpg" alt="Shower walls tiled in large-format marble-look porcelain" loading="lazy" width="1050" height="1400">
         <span class="work-card__veil"></span>
         <span class="work-card__body">
           <span>
             <span class="work-card__tag">Tiling</span>
-            <span class="work-card__title">Floor &amp; Wall Tiling</span>
-            <span class="work-card__loc">King City, ON</span>
+            <span class="work-card__title">Shower Tiling</span>
+            <span class="work-card__loc">Large-format porcelain, mortar-bed pan</span>
+          </span>
+          <span class="work-card__zoom" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>
+          </span>
+        </span>
+      </button>
+
+      <button class="work-card reveal" type="button" data-delay="60" data-category="bathroom"
+              data-title="Shower Waterproofing" data-meta="Membrane and drain set before tile">
+        <img src="assets/img/work-05.jpg" alt="Shower floor waterproofing membrane and drain installed before tiling" loading="lazy" width="1050" height="1400">
+        <span class="work-card__veil"></span>
+        <span class="work-card__body">
+          <span>
+            <span class="work-card__tag">Shower</span>
+            <span class="work-card__title">Shower Waterproofing</span>
+            <span class="work-card__loc">Membrane and drain set before tile</span>
+          </span>
+          <span class="work-card__zoom" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>
+          </span>
+        </span>
+      </button>
+
+      <button class="work-card reveal" type="button" data-delay="120" data-category="bathroom"
+              data-title="Powder Room Addition" data-meta="Framing opened up for a new half bath">
+        <img src="assets/img/work-06.jpg" alt="Wall framing opened up to add a new powder room" loading="lazy" width="787" height="1400">
+        <span class="work-card__veil"></span>
+        <span class="work-card__body">
+          <span>
+            <span class="work-card__tag">Powder Room</span>
+            <span class="work-card__title">Powder Room Addition</span>
+            <span class="work-card__loc">Framing opened up for a new half bath</span>
+          </span>
+          <span class="work-card__zoom" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>
+          </span>
+        </span>
+      </button>
+
+      <button class="work-card reveal" type="button" data-category="lighting"
+              data-title="Pot Light Installation" data-meta="Recessed lighting through the living space">
+        <img src="assets/img/work-07.jpg" alt="Living space with recessed pot lights installed throughout the ceiling" loading="lazy" width="1050" height="1400">
+        <span class="work-card__veil"></span>
+        <span class="work-card__body">
+          <span>
+            <span class="work-card__tag">Pot Lights</span>
+            <span class="work-card__title">Pot Light Installation</span>
+            <span class="work-card__loc">Recessed lighting through the living space</span>
           </span>
           <span class="work-card__zoom" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>
@@ -322,14 +341,14 @@
       </button>
 
       <button class="work-card reveal" type="button" data-delay="60" data-category="finishes"
-              data-title="Interior Painting" data-meta="Aurora, ON">
-        <img src="assets/img/work-08.jpg" alt="Interior painting in Aurora" loading="lazy" width="1400" height="1050">
+              data-title="Bedroom Repaint" data-meta="Walls, ceiling and trim">
+        <img src="assets/img/work-08.jpg" alt="Freshly painted bedroom with new ceiling light" loading="lazy" width="1050" height="1400">
         <span class="work-card__veil"></span>
         <span class="work-card__body">
           <span>
             <span class="work-card__tag">Painting</span>
-            <span class="work-card__title">Interior Painting</span>
-            <span class="work-card__loc">Aurora, ON</span>
+            <span class="work-card__title">Bedroom Repaint</span>
+            <span class="work-card__loc">Walls, ceiling and trim</span>
           </span>
           <span class="work-card__zoom" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>
@@ -338,14 +357,14 @@
       </button>
 
       <button class="work-card reveal" type="button" data-delay="120" data-category="finishes"
-              data-title="Drywall Installation &amp; Repair" data-meta="Newmarket, ON">
-        <img src="assets/img/work-09.jpg" alt="Drywall installation and repair in Newmarket" loading="lazy" width="1400" height="1050">
+              data-title="Drywall Repair" data-meta="Patched flat and ready for paint">
+        <img src="assets/img/work-09.jpg" alt="Basement wall with drywall patched flat and ready for paint" loading="lazy" width="1400" height="1050">
         <span class="work-card__veil"></span>
         <span class="work-card__body">
           <span>
             <span class="work-card__tag">Drywall</span>
-            <span class="work-card__title">Drywall Installation &amp; Repair</span>
-            <span class="work-card__loc">Newmarket, ON</span>
+            <span class="work-card__title">Drywall Repair</span>
+            <span class="work-card__loc">Patched flat and ready for paint</span>
           </span>
           <span class="work-card__zoom" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>
@@ -490,8 +509,7 @@
     <div class="about__grid">
 
       <div class="about__media reveal">
-        <!-- ✎ REPLACE: assets/img/about.jpg — crew on site, or a signature room -->
-        <img src="assets/img/about.jpg" alt="The Kohan R&amp;R crew at work" loading="lazy" width="1200" height="1500">
+        <img src="assets/img/about.jpg" alt="A Kohan R&amp;R crew member working on an exterior job" loading="lazy" width="900" height="1200">
       </div>
 
       <div class="about__body reveal" data-delay="80">
@@ -579,7 +597,7 @@
     <div class="team__grid">
 
       <article class="person reveal">
-        <img class="person__photo" src="assets/img/adin.jpg" alt="Adin Kohan, owner of Kohan R&amp;R" loading="lazy" width="900" height="900">
+        <img class="person__photo" src="assets/img/adin.jpg" alt="Adin Kohan, owner of Kohan R&amp;R" loading="lazy" width="636" height="636">
         <div class="person__body">
           <p class="person__role">Owner</p>
           <h3 class="person__name">Adin Kohan</h3>
@@ -600,8 +618,7 @@
       </article>
 
       <div class="crew reveal" data-delay="80">
-        <!-- ✎ REPLACE: assets/img/team-crew.jpg — the full crew together on site -->
-        <img src="assets/img/team-crew.jpg" alt="The Kohan R&amp;R crew on site" loading="lazy" width="1800" height="1150">
+        <img src="assets/img/team-crew.jpg" alt="Two of the Kohan R&amp;R team picking out materials at a supplier" loading="lazy" width="1600" height="900">
         <span class="crew__veil"></span>
         <div class="crew__body">
           <h3 class="crew__title">Our crew</h3>
