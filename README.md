@@ -42,23 +42,35 @@ blinds. Before/after pairs sell better than anything else on a renovation site.
 ### Editing a project's caption
 
 Each gallery tile is one `<button class="work-card">` block in `index.html`.
-Change the title, the town, and the category in the two places shown:
+Change the title, the town and the category in the places shown:
 
 ```html
 <button class="work-card reveal" type="button"
-        data-category="kitchen"                    <!-- filter it belongs to -->
-        data-title="Full Kitchen Renovation"       <!-- shown in the lightbox -->
-        data-meta="Aurora, ON">
-  <img src="assets/img/work-01.jpg" alt="Full kitchen renovation in Aurora" ...>
+        data-category="bathroom"                   <!-- which filter it belongs to -->
+        data-title="Bathroom Renovation"           <!-- shown in the lightbox -->
+        data-meta="Newmarket, ON">
+  <img src="assets/img/work-02.jpg" alt="Bathroom renovation in Newmarket" ...>
   ...
-      <span class="work-card__tag">Kitchen</span>
-      <span class="work-card__title">Full Kitchen Renovation</span>   <!-- shown on the tile -->
-      <span class="work-card__loc">Aurora, ON</span>
+      <span class="work-card__tag">Bathroom</span>
+      <span class="work-card__title">Bathroom Renovation</span>   <!-- shown on the tile -->
+      <span class="work-card__loc">Newmarket, ON</span>
 ```
 
-Valid `data-category` values: `kitchen`, `bathroom`, `basement`, `interior`,
-`exterior`. Copy a whole block to add a project, delete one to remove it — the
-filters and the lightbox adjust automatically.
+`data-category` must be one of these five, matching the filter buttons above the
+grid:
+
+| Category | Filter button | Covers |
+|---|---|---|
+| `renovation` | Renovations | Renovation & remodeling, general home improvements |
+| `bathroom` | Bathrooms | Bathroom renos, showers, powder rooms |
+| `basement` | Basements | Basement renovation |
+| `tiling` | Tiling | Floor, wall, backsplash and shower tile |
+| `finishes` | Painting & Drywall | Painting, drywall install and repair |
+| `lighting` | Pot Lights | Pot light installation |
+
+Copy a whole block to add a project, delete one to remove it — the filters and
+the lightbox adjust on their own. If you drop a category entirely, delete its
+filter button too (an empty filter just shows nothing).
 
 Adding more team members works the same way: copy an `<article class="person">`
 block in the Team section.
@@ -105,8 +117,12 @@ Search `index.html` for `✎` — every spot needing a decision is marked. In sh
   in the JSON-LD to take it out.
 - **Service area** — Aurora, Newmarket, Richmond Hill, King City, Vaughan,
   Markham. Edit in the Contact section and the JSON-LD.
-- **Project titles and towns** in the gallery are examples. Replace with real
-  jobs.
+- **Project titles and towns** in the gallery are examples built around your
+  real service list. Replace with actual jobs.
+- **Pot light installation.** Electrical work in Ontario generally has to be
+  done by an ESA-licensed contractor and inspected. Make sure how the site
+  describes this matches how you actually do it — subcontracted to a licensed
+  electrician, or done under your own licence.
 - **Insurance / licensing.** Nothing on the site claims either, deliberately.
   If you're insured, say so — it's one of the strongest trust signals a
   renovation company has.
